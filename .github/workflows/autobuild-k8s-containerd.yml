@@ -111,11 +111,25 @@ jobs:
           else
             .github/scripts/versions/versions.sh
           fi
+  ensure-cache:
+    runs-on: ubuntu-24.04
+    needs:
+      - resolve-issue-sealoslatest
+      - resolve-versions-arch
+    env:
+      MATRIX: ${{ needs.resolve-versions-arch.outputs.matrix }}
+      CACHE_DISPATCH_PAT: ${{ secrets.CACHE_DISPATCH_PAT }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Ensure cache images exist
+        run: bash .github/scripts/ensure-cache.sh
   build-images:
     name: building
     needs:
       - resolve-issue-sealoslatest
       - resolve-versions-arch
+      - ensure-cache
     runs-on: ubuntu-24.04
     env:
       sealoslatest: ${{ needs.resolve-issue-sealoslatest.outputs.sealoslatest }}
