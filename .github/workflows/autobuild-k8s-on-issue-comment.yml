@@ -61,8 +61,8 @@ jobs:
               return;
             }
             kube = kube.replace(/^v/, '');
-            if (!/^1\.(33|34|35|36|37)\.\d+$/.test(kube)) {
-              await fail('❌ 不支持的 K8s 版本 `' + kube + '`，仅支持 1.33–1.37 的补丁版，例如 1.33.6、v1.34.13。');
+            if (!/^1\.(33|34|35|36|37|38)\.\d+$/.test(kube)) {
+              await fail('❌ 不支持的 K8s 版本 `' + kube + '`，仅支持 1.33–1.38 的补丁版，例如 1.33.6、v1.34.13。');
               return;
             }
             let sealos = (parts[2] || 'latest').replace(/^v/, '');
